@@ -1,0 +1,71 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import 'react-big-calendar/lib/css/react-big-calendar.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-slate-50 font-sans text-slate-700 antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-navy-900; }
+  ::selection { background: #92fbe9; color: #0b1730; }
+  :focus-visible { @apply outline-none ring-2 ring-teal-500 ring-offset-2; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-soft; }
+  .card-pad { @apply p-5 sm:p-6; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[.98]; }
+  .btn-sm { @apply rounded-lg px-3 py-1.5 text-xs; }
+  .btn-primary { @apply bg-navy-800 text-white shadow-sm hover:bg-navy-700; }
+  .btn-teal { @apply bg-teal-400 text-navy-950 shadow-sm hover:bg-teal-300; }
+  .btn-secondary { @apply border border-slate-200 bg-white text-navy-800 hover:border-slate-300 hover:bg-slate-50; }
+  .btn-danger { @apply bg-rose-600 text-white hover:bg-rose-500; }
+  .btn-success { @apply bg-emerald-600 text-white hover:bg-emerald-500; }
+  .btn-ghost { @apply text-slate-600 hover:bg-slate-100; }
+
+  .input { @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/15 disabled:bg-slate-50 disabled:text-slate-500; }
+  .input-error { @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/15; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500; }
+
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold; }
+  .th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .td { @apply px-4 py-3 text-sm; }
+  .scroll-thin { scrollbar-width: thin; }
+}
+
+/* ---------------- react-big-calendar theme ---------------- */
+.rbc-calendar { @apply font-sans text-sm; }
+.rbc-month-view, .rbc-time-view { @apply overflow-hidden rounded-xl border-slate-200; }
+.rbc-header { @apply border-slate-200 bg-slate-50 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500; }
+.rbc-header + .rbc-header, .rbc-day-bg + .rbc-day-bg, .rbc-month-row + .rbc-month-row { @apply border-slate-200; }
+.rbc-today { background-color: #effefb; }
+.rbc-off-range-bg { @apply bg-slate-50; }
+.rbc-off-range { @apply text-slate-400; }
+.rbc-time-content, .rbc-time-header-content, .rbc-timeslot-group, .rbc-time-content > * + * > * { @apply border-slate-200; }
+.rbc-timeslot-group { min-height: 56px; }
+.rbc-time-slot { @apply text-xs text-slate-400; }
+.rbc-current-time-indicator { background-color: #f43f5e; height: 2px; }
+.rbc-event { @apply rounded-lg border-0 px-2 py-1 text-xs font-medium shadow-sm; outline: none; }
+.rbc-event-label { @apply text-[10px] opacity-80; }
+.rbc-event.rbc-selected { filter: brightness(0.95); }
+.rbc-show-more { @apply font-semibold text-teal-700; }
+.rbc-date-cell { @apply p-1.5 text-xs font-medium; }
+.rbc-date-cell.rbc-now { @apply font-bold text-teal-700; }
+.rbc-allday-cell { display: none; }
+.rbc-time-header-gutter { @apply bg-slate-50; }
+.rbc-row-segment { padding: 1px 3px; }
+
+/* custom scrollbar for modals */
+.modal-body::-webkit-scrollbar { width: 8px; }
+.modal-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+
+@media print { aside, header, .no-print { display: none !important; } }
